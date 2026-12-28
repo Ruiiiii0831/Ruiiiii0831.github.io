@@ -87,6 +87,54 @@ canvas{display:block}
   #info{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 140px);width:min(208px,58vw);padding:8px 24px 9px 10px}
   #info p{font-size:11.5px;line-height:1.5}#info h2{font-size:13.5px}
 }
+/* 刘海/挖孔在横屏时位于左右两侧,所有贴边控件都要避开安全区 */
+html,body{height:100dvh;overscroll-behavior:none}
+#brand,#compass,#noticeBtn,#info,#infoReopen{left:calc(env(safe-area-inset-left,0px) + 12px)}
+#views,#map,#keys{right:calc(env(safe-area-inset-right,0px) + 12px)}
+#joy{left:calc(env(safe-area-inset-left,0px) + 18px)}
+#btns{right:calc(env(safe-area-inset-right,0px) + 16px)}
+.chip,.abtn,#noticeClose,#infoClose{touch-action:manipulation}
+.sub{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+/* 横屏(手机高度只有三四百像素):菜单改横排一行,小地图/键盘提示收起,
+   介绍卡移到摇杆与按钮之间的底部中央,控件缩小但保持可点 */
+@media (orientation:landscape) and (max-height:540px){
+  #brand{top:calc(env(safe-area-inset-top,0px) + 6px);left:calc(env(safe-area-inset-left,0px) + 8px);padding:5px 10px;border-radius:11px;max-width:34vw}
+  #brand h1{font-size:14px}
+  #brand p{display:none}
+  #views{top:calc(env(safe-area-inset-top,0px) + 6px);right:calc(env(safe-area-inset-right,0px) + 8px);flex-direction:row;align-items:flex-start;gap:5px}
+  .groupBtn{min-width:62px}
+  .chip{min-height:32px;padding:5px 10px;font-size:12px}
+  #views .sub{position:fixed;top:calc(env(safe-area-inset-top,0px) + 46px);right:calc(env(safe-area-inset-right,0px) + 8px);left:auto;margin-top:0;max-width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 62px);padding:7px;border-radius:14px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #compass{top:calc(env(safe-area-inset-top,0px) + 44px);left:calc(env(safe-area-inset-left,0px) + 8px);width:40px;height:40px}
+  #compassDial span{transform:translate(-50%,-50%) translateY(-11px);font-size:11px}
+  #compassDial em{transform:translate(-50%,-50%) translateY(11px)}
+  #noticeBtn{top:calc(env(safe-area-inset-top,0px) + 90px);left:calc(env(safe-area-inset-left,0px) + 8px)}
+  #map,#keys{display:none}
+  #info{left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px);width:min(460px,calc(100vw - 292px));max-height:calc(100dvh - 110px);overflow-y:auto;padding:7px 28px 8px 11px;border-radius:12px}
+  #info .tag{font-size:10px;margin-bottom:1px}
+  #info h2{font-size:13px;margin-bottom:1px}
+  #info p{font-size:11.5px;line-height:1.45}
+  #infoReopen{left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px)}
+  #joy{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 12px);width:92px;height:92px}
+  #stick{width:42px;height:42px}
+  #btns{right:calc(env(safe-area-inset-right,0px) + 12px);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);grid-template-columns:48px 48px;gap:8px}
+  .abtn{width:48px;height:48px;font-size:12px}
+  #toast{top:calc(env(safe-area-inset-top,0px) + 48px);width:max-content;max-width:min(620px,92vw);white-space:normal;text-align:center;font-size:13px;padding:7px 14px}
+  #err{top:calc(env(safe-area-inset-top,0px) + 46px);left:calc(env(safe-area-inset-left,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px)}
+  #notice{padding:10px}
+  #noticeCard{max-height:calc(100dvh - 20px);overflow-y:auto;padding:14px 20px 16px}
+  #noticeHead{margin-bottom:7px}
+  #noticeCard p{font-size:15px;line-height:1.65}
+  #noticeCard .noticeText{margin-top:8px}
+  #plan{padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 12px) calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px) calc(env(safe-area-inset-left,0px) + 12px)}
+  #planHead{margin-bottom:5px}
+  #planHead h2{font-size:16px}
+  #planHead p{display:none}
+  #planLegend{margin-top:5px;font-size:11px;gap:3px 10px}
+  #planFoot{margin-top:6px}
+  #planFoot button{min-height:40px;font-size:14px}
+  #planZoom button{min-height:36px}
+}
 </style>
 </head>
 <body>
@@ -165,6 +213,7 @@ canvas{display:block}
       <button class="chip wx" data-weather="rain">雨天</button>
       <button class="chip wx" data-weather="snow">雪天</button>
     </div></div>
+  <div class="group"><button class="chip groupBtn" id="fsBtn">横屏全屏</button></div>
 </nav>
 
 <div class="hud" id="compass" aria-label="指南针，上北下南"><div id="compassDial"><span>北</span><i></i><em>南</em></div></div>
@@ -3433,6 +3482,49 @@ document.getElementById('resetBtn').addEventListener('click',function(){
   document.querySelectorAll('[data-view]').forEach(function(b){b.classList.remove('on');});
   collapseGroups();showToast('已回到西门重置点 · 往前走伸缩门自动打开');
 });
+/* ---------- 横屏全屏:能全屏+锁横屏的浏览器(安卓微信/Chrome)直接切,
+   不支持的(iPhone Safari/微信)提示手动横过来,横屏布局已单独适配 ---------- */
+document.getElementById('fsBtn').addEventListener('click',function(){
+  collapseGroups();
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    if(document.exitFullscreen)document.exitFullscreen();
+    else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
+    showToast('已退出全屏');
+    return;
+  }
+  function manual(){showToast('这个浏览器不支持自动横屏 · 把手机横过来就能玩');}
+  function lockLandscape(){
+    if(screen.orientation&&screen.orientation.lock){
+      screen.orientation.lock('landscape').then(function(){
+        showToast('已横屏全屏 · 左摇杆移动，右手拖画面转视角');
+      },function(){showToast('已全屏 · 把手机横过来玩');});
+    }else showToast('已全屏 · 把手机横过来玩');
+  }
+  var el=document.documentElement;
+  var req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){
+    if(screen.orientation&&screen.orientation.lock)
+      screen.orientation.lock('landscape').then(function(){showToast('已横屏 · 左摇杆移动，右手拖画面转视角');},manual);
+    else manual();
+    return;
+  }
+  try{
+    var p=req.call(el,{navigationUI:'hide'});
+    if(p&&p.then)p.then(lockLandscape,function(){
+      try{
+        var p2=req.call(el);
+        if(p2&&p2.then)p2.then(lockLandscape,manual);else lockLandscape();
+      }catch(e){manual();}
+    });
+    else lockLandscape();
+  }catch(e){
+    try{
+      var p3=req.call(el);
+      if(p3&&p3.then)p3.then(lockLandscape,manual);else lockLandscape();
+    }catch(e2){manual();}
+  }
+});
 /* ---------- 平面图: 上北下南 ---------- */
 (function plan(){
   var svg=document.getElementById('planSvg');
@@ -4084,9 +4176,24 @@ function step(){
 step();
 setTimeout(function(){showToast('欢迎回到寿光一中 · 700×500米真实尺度 · 往里走走');},600);
 
-addEventListener('resize',function(){
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
+/* 横竖屏切换:微信/浏览器地址栏收起和旋转动画期间尺寸会变几次,
+   每次都重新适配画布,避免横屏后画面被拉伸或只占一半 */
+function fitScreen(){
+  var w=innerWidth,h=innerHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
+}
+addEventListener('resize',fitScreen);
+addEventListener('orientationchange',function(){
+  fitScreen();
+  setTimeout(fitScreen,120);
+  setTimeout(fitScreen,400);
+});
+if(window.visualViewport)visualViewport.addEventListener('resize',fitScreen);
+document.addEventListener('fullscreenchange',function(){
+  fitScreen();setTimeout(fitScreen,200);
+  if(!document.fullscreenElement&&screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
 });
 },30);});
 </script>
